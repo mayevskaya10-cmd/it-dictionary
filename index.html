@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IT Dictionary — Маевская Вероника (9И)</title>
+
+  <style>
+    :root{
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2a4dff;
+      --primary2: #1d39cc;
+      --good: #16a34a;
+      --warn: #f59e0b;
+      --bad: #dc2626;
+      --line: rgba(15, 23, 42, .12);
+      --shadow: 0 10px 25px rgba(0,0,0,.08);
+      --radius: 16px;
+    }
+
+    *{ box-sizing: border-box; }
+    body{
+      margin:0;
+      font-family: Arial, sans-serif;
+      background: radial-gradient(1200px 500px at 20% 0%, rgba(42,77,255,.14), transparent 60%),
+                  radial-gradient(900px 500px at 80% 10%, rgba(245,158,11,.12), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+    }
+
+    header{
+      padding: 28px 16px 18px;
+      text-align:center;
+    }
+
+    .hero{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 22px 18px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(42,77,255,.95), rgba(0,190,255,.55));
+      color:#fff;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:-60px -80px auto auto;
+      width: 240px;
+      height: 240px;
+      background: rgba(255,255,255,.18);
+      border-radius: 999px;
+      filter: blur(1px);
+      transform: rotate(18deg);
+    }
+
+    .hero h1{
+      margin: 0 0 8px;
+      font-size: 34px;
+      letter-spacing: .3px;
+    }
+    .hero p{
+      margin: 0;
+      opacity: .95;
+      line-height: 1.45;
+    }
+    .hero .meta{
+      margin-top: 12px;
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
+      opacity:.95;
+      font-weight: bold;
+    }
+    .pill{
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.18);
+      border: 1px solid rgba(255,255,255,.25);
+      backdrop-filter: blur(6px);
+    }
+
+    .topbar{
+      position: sticky;
+      top:0;
+      z-index: 50;
+      background: rgba(255,255,255,.78);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 14px;
+      display:flex;
+      gap: 12px;
+      align-items:center;
+      justify-content: space-between;
+      flex-wrap:wrap;
+    }
+
+    .tabs{
+      display:flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items:center;
+    }
+
+    .tab{
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 10px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: bold;
+      color: var(--primary);
+      transition: .18s;
+      user-select: none;
+    }
+    .tab:hover{ transform: translateY(-1px); }
+    .tab.active{
+      background: var(--primary);
+      color:#fff;
+      border-color: rgba(0,0,0,0);
+    }
+
+    .controls{
+      display:flex;
+      gap: 10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:flex-end;
+    }
+
+    .lang{
+      display:flex;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      overflow:hidden;
+      background:#fff;
+    }
+    .lang button{
+      border:0;
+      padding: 10px 14px;
+      cursor:pointer;
+      background: transparent;
+      font-weight: bold;
+      color: var(--muted);
+      transition: .15s;
+    }
+    .lang button.active{
+      background: rgba(42,77,255,.12);
+      color: var(--primary2);
+    }
+
+    .search{
+      display:flex;
+      align-items:center;
+      gap: 8px;
+      background:#fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 10px 14px;
+      min-width: 260px;
+    }
+    .search input{
+      border:0;
+      outline:none;
+      width: 100%;
+      font-size: 14px;
+    }
+
+    main{
+      max-width: 1100px;
+      margin: 16px auto 40px;
+      padding: 0 14px;
+    }
+
+    .card{
+      background: var(--card);
+border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin-top: 14px;
+    }
+
+    .section-title{
+      display:flex;
+      align-items:flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-title h2{
+      margin: 0;
+      color: var(--primary2);
+      font-size: 22px;
+    }
+    .section-title p{
+      margin: 4px 0 0;
+      color: var(--muted);
+    }
+
+    table{
+      width:100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      overflow:hidden;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+    th, td{
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align:left;
+      vertical-align: top;
+    }
+    th{
+      background: rgba(42,77,255,.08);
+      color: #0f172a;
+    }
+    tr:last-child td{ border-bottom: 0; }
+
+    .badge{
+      display:inline-block;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      background: #fff;
+    }
+
+    .row-muted{ color: var(--muted); font-size: 13px; }
+
+    .actions{
+      display:flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn{
+      border:0;
+      cursor:pointer;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight:bold;
+      transition: .18s;
+      user-select:none;
+    }
+    .btn.primary{
+      background: var(--primary);
+      color:#fff;
+    }
+    .btn.primary:hover{ background: var(--primary2); transform: translateY(-1px); }
+    .btn.ghost{
+      background:#fff;
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+    .btn.ghost:hover{ transform: translateY(-1px); }
+
+    /* QUIZ */
+    .quiz-head{
+      display:flex;
+      justify-content: space-between;
+      align-items:center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .quiz-head h2{ margin:0; color: #0f172a; }
+    .score{
+      font-weight:bold;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background:#fff;
+    }
+    .q{
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.8);
+    }
+    .q h3{
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+    .answers{
+      display:grid;
+      gap: 10px;
+    }
+    .ans{
+      width: 100%;
+      text-align:left;
+      border: 1px solid var(--line);
+      background:#fff;
+      padding: 12px 12px;
+      border-radius: 12px;
+      cursor:pointer;
+      font-weight: bold;
+      transition: .12s;
+    }
+    .ans:hover{ transform: translateY(-1px); }
+    .ans.correct{ border-color: rgba(22,163,74,.5); background: rgba(22,163,74,.08); }
+    .ans.wrong{ border-color: rgba(220,38,38,.5); background: rgba(220,38,38,.08); }
+
+    footer{
+      text-align:center;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 560px){
+      .hero h1{ font-size: 28px; }
+      .search{ min-width: 100%; }
+      .topbar-inner{ justify-content:center; }
+      th:nth-child(3), td:nth-child(3){ display:none; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="hero">
+    <h1>IT Dictionary</h1>
+    <p>Англо-русский мини-сайт по информатике и английскому языку</p>
+    <div class="meta">
+      <span class="pill">Маевская Вероника</span>
+      <span class="pill">9И класс</span>
+      <span class="pill">МАОУ СОШ №88</span>
+    </div>
+  </div>
+</header>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="tabs" id="tabs"></div>
+
+    <div class="controls">
+      <div class="lang" title="Переключение языка отображения">
+        <button id="btnEN" class="active">EN</button>
+        <button id="btnRU">RU</button>
+      </div>
+
+      <div class="search" title="Поиск по терминам">
+        🔎 <input id="search" placeholder="Поиск: file, browser, password..." />
+      </div>
+<button class="btn primary" id="goQuiz">Quiz</button>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <div class="card" id="dictionaryCard">
+    <div class="section-title">
+      <div>
+        <h2 id="sectionName">Hardware</h2>
+        <p id="sectionDesc">Термины, связанные с устройствами компьютера</p>
+      </div>
+      <span class="badge" id="counter">0 слов</span>
+    </div>
+
+    <div class="row-muted" id="hint">
+      💡 Совет: включи RU, чтобы видеть русский перевод в первом столбце. Поиск работает по обоим языкам.
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th id="col1">English</th>
+          <th id="col2">Русский</th>
+          <th id="col3">Пояснение</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+
+    <div class="actions">
+      <button class="btn ghost" id="prevBtn">⬅ Предыдущий раздел</button>
+      <button class="btn primary" id="nextBtn">Следующий раздел ➜</button>
+      <button class="btn ghost" id="resetBtn">Сбросить поиск</button>
+    </div>
+  </div>
+
+  <div class="card" id="quizCard" style="display:none;">
+    <div class="quiz-head">
+      <h2>🎯 Test Your Knowledge (Викторина)</h2>
+      <div class="score" id="score">0 / 0</div>
+    </div>
+
+    <div class="row-muted">
+      Выбирай правильный перевод. После ответа будет показано, правильно или нет.
+    </div>
+
+    <div id="quizArea"></div>
+
+    <div class="actions">
+      <button class="btn primary" id="restartQuiz">Начать заново</button>
+      <button class="btn ghost" id="backToDict">⬅ Вернуться к словарю</button>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  © 2026 | Индивидуальный проект: Маевская Вероника, 9И, МАОУ СОШ №88
+</footer>
+
+<script>
+  // ===== ДАННЫЕ (40+ слов) =====
+  const sections = [
+    {
+      id: "hardware",
+      nameEN: "Hardware",
+      nameRU: "Устройства (Hardware)",
+      desc: "Термины, связанные с устройствами компьютера",
+      words: [
+        {en:"keyboard", ru:"клавиатура", desc:"устройство для ввода текста"},
+        {en:"mouse", ru:"мышь", desc:"устройство управления курсором"},
+        {en:"monitor", ru:"монитор", desc:"экран для вывода изображения"},
+        {en:"printer", ru:"принтер", desc:"печатает документы"},
+        {en:"scanner", ru:"сканер", desc:"переводит бумагу в цифровой вид"},
+        {en:"webcam", ru:"веб-камера", desc:"камера для видеосвязи"},
+        {en:"microphone", ru:"микрофон", desc:"записывает звук"},
+        {en:"speakers", ru:"колонки", desc:"выводят звук"},
+        {en:"CPU", ru:"процессор", desc:"обрабатывает данные"},
+        {en:"RAM", ru:"оперативная память", desc:"временное хранение данных"},
+        {en:"hard drive", ru:"жёсткий диск", desc:"хранит файлы"},
+        {en:"SSD", ru:"SSD-накопитель", desc:"быстрое хранилище данных"},
+      ]
+    },
+    {
+      id: "software",
+      nameEN: "Software",
+      nameRU: "Программы (Software)",
+      desc: "Термины, связанные с программами и системой",
+      words: [
+        {en:"software", ru:"программное обеспечение", desc:"все программы компьютера"},
+        {en:"hardware", ru:"аппаратное обеспечение", desc:"физические части компьютера"},
+        {en:"operating system", ru:"операционная система", desc:"Windows, Linux, macOS"},
+        {en:"application", ru:"приложение", desc:"программа для пользователя"},
+        {en:"browser", ru:"браузер", desc:"программа для интернета"},
+        {en:"antivirus", ru:"антивирус", desc:"защита от вредоносных программ"},
+        {en:"update", ru:"обновление", desc:"новая версия программы"},
+        {en:"bug", ru:"ошибка", desc:"неправильная работа программы"},
+        {en:"settings", ru:"настройки", desc:"параметры программы"},
+        {en:"driver", ru:"драйвер", desc:"ПО для работы устройства"},
+        {en:"interface", ru:"интерфейс", desc:"внешний вид программы"},
+        {en:"install", ru:"установить", desc:"добавить программу на компьютер"},
+      ]
+    },
+    {
+      id: "internet",
+      nameEN: "Internet",
+      nameRU: "Интернет (Internet)",
+      desc: "Термины, связанные с интернетом и сетями",
+      words: [
+{en:"internet", ru:"интернет", desc:"глобальная сеть"},
+        {en:"website", ru:"веб-сайт", desc:"страница/ресурс в интернете"},
+        {en:"link", ru:"ссылка", desc:"переход на другой сайт"},
+        {en:"login", ru:"логин", desc:"имя пользователя"},
+        {en:"password", ru:"пароль", desc:"секретный код доступа"},
+        {en:"download", ru:"скачать", desc:"загрузить файл на устройство"},
+        {en:"upload", ru:"загрузить", desc:"отправить файл в интернет"},
+        {en:"Wi-Fi", ru:"вай-фай", desc:"беспроводной интернет"},
+        {en:"cloud", ru:"облако", desc:"хранение данных онлайн"},
+        {en:"email", ru:"электронная почта", desc:"отправка писем онлайн"},
+        {en:"search engine", ru:"поисковая система", desc:"Google, Яндекс и др."},
+        {en:"browser tab", ru:"вкладка браузера", desc:"открытая страница в браузере"},
+      ]
+    },
+    {
+      id: "files",
+      nameEN: "Files & Data",
+      nameRU: "Файлы и данные (Files & Data)",
+      desc: "Термины, связанные с файлами, данными и алгоритмами",
+      words: [
+        {en:"file", ru:"файл", desc:"документ или данные"},
+        {en:"folder", ru:"папка", desc:"хранит файлы"},
+        {en:"document", ru:"документ", desc:"текстовый файл"},
+        {en:"copy", ru:"копировать", desc:"создать дубликат"},
+        {en:"paste", ru:"вставить", desc:"поместить скопированное"},
+        {en:"delete", ru:"удалить", desc:"убрать файл"},
+        {en:"save", ru:"сохранить", desc:"записать изменения"},
+        {en:"format", ru:"формат", desc:"тип файла (.docx, .jpg)"},
+        {en:"database", ru:"база данных", desc:"хранение информации"},
+        {en:"algorithm", ru:"алгоритм", desc:"последовательность действий"},
+        {en:"data", ru:"данные", desc:"информация в цифровом виде"},
+        {en:"backup", ru:"резервная копия", desc:"копия важных данных"},
+      ]
+    }
+  ];
+
+  // ===== НАСТРОЙКИ =====
+  let currentSectionIndex = 0;
+  let langMode = "EN"; // EN или RU
+  let currentSearch = "";
+
+  // ===== ЭЛЕМЕНТЫ =====
+  const tabs = document.getElementById("tabs");
+  const rows = document.getElementById("rows");
+  const sectionName = document.getElementById("sectionName");
+  const sectionDesc = document.getElementById("sectionDesc");
+  const counter = document.getElementById("counter");
+  const search = document.getElementById("search");
+
+  const btnEN = document.getElementById("btnEN");
+  const btnRU = document.getElementById("btnRU");
+
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const resetBtn = document.getElementById("resetBtn");
+
+  const goQuiz = document.getElementById("goQuiz");
+  const dictionaryCard = document.getElementById("dictionaryCard");
+  const quizCard = document.getElementById("quizCard");
+
+  const quizArea = document.getElementById("quizArea");
+  const scoreBox = document.getElementById("score");
+  const restartQuiz = document.getElementById("restartQuiz");
+  const backToDict = document.getElementById("backToDict");
+
+  // ===== ТАБЫ =====
+  function renderTabs(){
+    tabs.innerHTML = "";
+    sections.forEach((s, idx) => {
+      const el = document.createElement("div");
+      el.className = "tab " + (idx === currentSectionIndex ? "active" : "");
+      el.textContent = s.nameEN;
+      el.onclick = () => {
+        currentSectionIndex = idx;
+        renderAll();
+      };
+      tabs.appendChild(el);
+    });
+  }
+
+  // ===== РЕНДЕР СЛОВ =====
+  function getFilteredWords(){
+    const sec = sections[currentSectionIndex];
+    const q = currentSearch.trim().toLowerCase();
+
+    if(!q) return sec.words;
+
+    return sec.words.filter(w => {
+      return (
+        w.en.toLowerCase().includes(q) ||
+        w.ru.toLowerCase().includes(q) ||
+        w.desc.toLowerCase().includes(q)
+      );
+    });
+  }
+
+  function renderTable(){
+    const sec = sections[currentSectionIndex];
+    const words = getFilteredWords();
+
+    sectionName.textContent = (langMode === "EN") ? sec.nameEN : sec.nameRU;
+    sectionDesc.textContent = sec.desc;
+
+    // заголовки таблицы
+    document.getElementById("col1").
+textContent = (langMode === "EN") ? "English" : "Русский";
+    document.getElementById("col2").textContent = (langMode === "EN") ? "Русский" : "English";
+    document.getElementById("col3").textContent = "Пояснение";
+
+    rows.innerHTML = "";
+
+    words.forEach(w => {
+      const tr = document.createElement("tr");
+
+      const td1 = document.createElement("td");
+      const td2 = document.createElement("td");
+      const td3 = document.createElement("td");
+
+      if(langMode === "EN"){
+        td1.innerHTML = "<b>" + w.en + "</b>";
+        td2.textContent = w.ru;
+      } else {
+        td1.innerHTML = "<b>" + w.ru + "</b>";
+        td2.textContent = w.en;
+      }
+
+      td3.textContent = w.desc;
+
+      tr.appendChild(td1);
+      tr.appendChild(td2);
+      tr.appendChild(td3);
+      rows.appendChild(tr);
+    });
+
+    counter.textContent = words.length + " слов";
+  }
+
+  function renderAll(){
+    renderTabs();
+    renderTable();
+  }
+
+  // ===== ЯЗЫК =====
+  btnEN.onclick = () => {
+    langMode = "EN";
+    btnEN.classList.add("active");
+    btnRU.classList.remove("active");
+    renderAll();
+  };
+
+  btnRU.onclick = () => {
+    langMode = "RU";
+    btnRU.classList.add("active");
+    btnEN.classList.remove("active");
+    renderAll();
+  };
+
+  // ===== ПОИСК =====
+  search.addEventListener("input", (e) => {
+    currentSearch = e.target.value;
+    renderTable();
+  });
+
+  resetBtn.onclick = () => {
+    currentSearch = "";
+    search.value = "";
+    renderTable();
+  };
+
+  // ===== ПЕРЕКЛЮЧЕНИЕ РАЗДЕЛОВ =====
+  prevBtn.onclick = () => {
+    currentSectionIndex = (currentSectionIndex - 1 + sections.length) % sections.length;
+    renderAll();
+  };
+
+  nextBtn.onclick = () => {
+    currentSectionIndex = (currentSectionIndex + 1) % sections.length;
+    renderAll();
+  };
+
+  // ===== ВИКТОРИНА =====
+  let quiz = [];
+  let score = 0;
+  let answered = 0;
+
+  function shuffle(arr){
+    return arr.sort(() => Math.random() - 0.5);
+  }
+
+  function buildQuiz(){
+    // берём по 2 вопроса из каждого раздела (итого 8)
+    quiz = [];
+    sections.forEach(sec => {
+      const sample = shuffle([...sec.words]).slice(0, 2);
+      sample.forEach(w => quiz.push(w));
+    });
+
+    quiz = shuffle(quiz);
+    score = 0;
+    answered = 0;
+    updateScore();
+  }
+
+  function updateScore(){
+    scoreBox.textContent = score + " / " + answered;
+  }
+
+  function renderQuiz(){
+    quizArea.innerHTML = "";
+
+    quiz.forEach((w, index) => {
+      const block = document.createElement("div");
+      block.className = "q";
+
+      const title = document.createElement("h3");
+      title.innerHTML = (index+1) + ") Что означает: <span style='color:#2a4dff'>“" + w.en + "”</span>?";
+      block.appendChild(title);
+
+      const answers = document.createElement("div");
+      answers.className = "answers";
+
+      // варианты
+      const allRU = [];
+      sections.forEach(s => s.words.forEach(x => allRU.push(x.ru)));
+
+      const wrong = shuffle(allRU.filter(x => x !== w.ru)).slice(0, 3);
+      const variants = shuffle([w.ru, ...wrong]);
+
+      variants.forEach(v => {
+        const btn = document.createElement("button");
+        btn.className = "ans";
+        btn.textContent = v;
+
+        btn.onclick = () => {
+          // если уже отвечено
+          if(btn.classList.contains("correct") || btn.classList.contains("wrong")) return;
+          if(block.dataset.answered === "1") return;
+
+          block.dataset.answered = "1";
+          answered++;
+
+          // подсветка всех
+          [...answers.querySelectorAll(".ans")].forEach(b => {
+            if(b.textContent === w.ru) b.classList.add("correct");
+          });
+
+          if(v === w.ru){
+            score++;
+          } else {
+            btn.classList.add("wrong");
+          }
+
+          updateScore();
+        };
+
+        answers.appendChild(btn);
+      });
+
+      block.appendChild(answers);
+      quizArea.appendChild(block);
+    });
+  }
+
+  function openQuiz(){
+    dictionaryCard.style.display = "none";
+    quizCard.style.display = "block";
+    buildQuiz();
+    renderQuiz();
+  }
+
+  function openDict(){
+    quizCard.style.
+display = "none";
+    dictionaryCard.style.display = "block";
+  }
+
+  goQuiz.onclick = openQuiz;
+  backToDict.onclick = openDict;
+
+  restartQuiz.onclick = () => {
+    buildQuiz();
+    renderQuiz();
+  };
+
+  // ===== СТАРТ =====
+  renderAll();
+</script>
+
+</body>
+</html>
